@@ -25,7 +25,7 @@ PATH=$PWD/toolchain/bin:$PATH
 # git add arch/arm64/configs/vendor/bengal-perf_defconfig
 # git cherry-pick --continue --no-edit
 
-curl -o KernelSU-Next-susfs-3.2.0.tar.xz -L https://github.com/Alvarengga17/valeryn_xiaomi_sm6115/raw/refs/heads/build-actions/KernelSU-Next-susfs-3.2.0.tar.xz || exit 1
+curl -o KernelSU-Next-susfs-3.2.0.tar.xz -L https://github.com/Lsjsosj/valeryn_xiaomi_sm6115/raw/refs/heads/build-actions/KernelSU-Next-susfs-3.2.0.tar.xz || exit 1
 tar xf KernelSU-Next-susfs-3.2.0.tar.xz
 
 cd KernelSU-Next

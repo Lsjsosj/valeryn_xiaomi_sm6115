@@ -1,33 +1,26 @@
 #!/bin/bash
-# curl -o build_kernel.sh -L https://raw.githubusercontent.com/Joe7500/valeryn_xiaomi_sm6115/refs/heads/build-actions/build_actions.sh
-
 set -x
 
-# Setup
-curl -o build_vanilla.sh -L https://raw.githubusercontent.com/Alvarengga17/valeryn_xiaomi_sm6115/refs/heads/build-actions/build_vanilla.sh || exit 1
-curl -o build_ksun1.sh -L https://raw.githubusercontent.com/Alvarengga17/valeryn_xiaomi_sm6115/refs/heads/build-actions/build_ksun1.sh || exit 1
-curl -o build_ksun3.sh -L https://raw.githubusercontent.com/Alvarengga17/valeryn_xiaomi_sm6115/refs/heads/build-actions/build_ksun3.sh || exit 1
+REPO="https://github.com/Lsjsosj/valeryn_xiaomi_sm6115"
+RAW="https://raw.githubusercontent.com/Lsjsosj/valeryn_xiaomi_sm6115/refs/heads/build-actions"
 
-mkdir build
-cd build
+curl -fsSL -o build_vanilla.sh "$RAW/build_vanilla.sh" || exit 1
+curl -fsSL -o build_ksun3.sh "$RAW/build_ksun3.sh" || exit 1
+
+mkdir -p build
+cd build || exit 1
 rm -rf kernel
-git clone https://github.com/Alvarengga17/valeryn_xiaomi_sm6115 kernel
-
+git clone "$REPO" kernel || exit 1
 cd kernel || exit 1
-KERNEL_BUILD_DIR=`pwd`
-cd ../../
-ln -s "$KERNEL_BUILD_DIR"/.git .git
-cd build/kernel || exit 1
-
 git config user.email "user@localhost"
 git config user.name "user"
 
-# vanilla
+# vanilla (droidspaces: android16 + extra config flags)
 rm -rf *
 git reset --hard
-git switch android16
+git switch droidspaces || exit 1
 git switch -c build-vanilla || exit 1
-bash  ../../build_vanilla.sh 
+bash ../../build_vanilla.sh
 if [ $? -eq 0 ] ; then
    cp 4.19*.zip ../../4.19-A16-valeryn-`date +'%d.%m.%y-%H%M'`.zip
 else
@@ -35,24 +28,10 @@ else
    exit 1
 fi
 
-# ksun1
+# ksun3 (droidspaces-susfs: android16-susfs-2.3.0 + extra config flags)
 rm -rf *
 git reset --hard
-git switch android16
-git switch -c build-ksun1 || exit 1
-bash ../../build_ksun1.sh
-if [ $? -eq 0 ] ; then
-   cp 4.19*.zip ../../4.19-A16-valeryn-ksun-1.1.1-`date +'%d.%m.%y-%H%M'`.zip
-   cp kernel-prebuilt*.tar.xz ../../
-else
-   echo FAILED
-   exit 1
-fi
-
-# ksun3
-rm -rf *
-git reset --hard
-git switch android16-susfs-2.3.0
+git switch droidspaces-susfs || exit 1
 git switch -c build-ksun3 || exit 1
 bash ../../build_ksun3.sh
 if [ $? -eq 0 ] ; then
