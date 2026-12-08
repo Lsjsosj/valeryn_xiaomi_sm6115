@@ -20,6 +20,7 @@ jobs:
       run: bash build_actions.sh
 
     - name: Upload kernel artifacts
+      if: always()
       uses: actions/upload-artifact@v4
       with:
         name: valeryn-chime-${{ github.run_id }}
